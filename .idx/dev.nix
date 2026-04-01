@@ -14,5 +14,14 @@
       # Runs when a workspace is (re)started
       onStart = { run-server = "dotnet watch --urls=http://localhost:3000"; };
     };
+    previews = {
+      enable = true;
+      previews = {
+        web = {
+          command = ["dotnet" "watch" "--urls=http://localhost:$PORT"];
+          manager = "web";
+        };
+      };
+    };
   };
 }
